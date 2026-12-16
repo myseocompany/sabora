@@ -366,6 +366,8 @@ ERP, partida doble, inventario avanzado, costeo de recetas, facturación electr�
 
 ## Estado de avance (actualizado 2026-12-16)
 
+> **Plan detenido el 2026-12-16**: el POS se porta a `velo_wa`; los Hitos 3 y 4 no se implementan en Sabora. Ver `.ia/reports/handover-velo-wa.md`.
+
 | Bloque | Estado |
 |---|---|
 | Fase 0 + P0 (seguridad) — spec `sabora-lite-seguridad` | **Implementado** (23 pruebas) |

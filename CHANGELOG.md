@@ -4,6 +4,10 @@ Este proyecto sigue un formato basado en Keep a Changelog y versionado semantico
 
 ## [Unreleased]
 
+### Notes
+
+- Sabora queda congelado como prototipo de referencia: el POS se porta a `velo_wa` (AriCRM). Auditoria en `.ia/reports/velo-wa-port-audit.md` y handover en `.ia/reports/handover-velo-wa.md`.
+
 ### Added (Sabora Lite — Hito 2: modalidades, comandas y cocina)
 
 - Modalidades de pedido: `mesa`, `domicilio` y `llevar`. Domicilio y para llevar no requieren mesa ni cliente registrado (`orders.table_id` nullable); domicilio guarda nombre, telefono, direccion, observaciones y costo de envio, que entra al total.
