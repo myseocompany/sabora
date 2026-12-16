@@ -9,9 +9,7 @@ use Illuminate\Http\Request;
 
 class CampaignController extends Controller
 {
-    public function __construct(private readonly CampaignService $campaignService)
-    {
-    }
+    public function __construct(private readonly CampaignService $campaignService) {}
 
     public function index(): JsonResponse
     {
@@ -21,7 +19,7 @@ class CampaignController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'branch_id' => ['nullable', 'integer', 'exists:branches,id'],
+            'branch_id' => ['nullable', 'integer', \App\Support\Tenancy\TenantRules::exists('branches')],
             'name' => ['required', 'string', 'max:120'],
             'type' => ['required', 'in:'.implode(',', $this->campaignService->automationTypes())],
             'status' => ['nullable', 'string', 'max:30'],

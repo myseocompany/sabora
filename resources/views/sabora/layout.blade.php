@@ -4,6 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>Sabora MVP</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -840,6 +844,12 @@
                                 <span>Terminal POS</span>
                             </a>
                         @endif
+                        @if($u?->hasPermission('view_kitchen'))
+                            <a href="{{ route('web.kitchen.index') }}" class="nav-link {{ request()->routeIs('web.kitchen.*') ? 'active' : '' }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path><line x1="6" x2="18" y1="17" y2="17"></line></svg>
+                                <span>Cocina</span>
+                            </a>
+                        @endif
                         @if($u?->hasPermission('manage_tables'))
                             <a href="{{ route('web.tables.index') }}" class="nav-link {{ request()->routeIs('web.tables.*') ? 'active' : '' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"></path><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"></path><path d="m2.1 21.8 6.4-6.3"></path><path d="m19 5-7 7"></path></svg>
@@ -931,6 +941,9 @@
             @endif
             @if($u?->hasPermission('create_orders'))
                 <a class="{{ request()->routeIs('web.orders.*') ? 'active' : '' }}" href="{{ route('web.orders.index') }}">POS</a>
+            @endif
+            @if($u?->hasPermission('view_kitchen'))
+                <a class="{{ request()->routeIs('web.kitchen.*') ? 'active' : '' }}" href="{{ route('web.kitchen.index') }}">Cocina</a>
             @endif
             @if($u?->hasPermission('manage_tables'))
                 <a class="{{ request()->routeIs('web.tables.*') ? 'active' : '' }}" href="{{ route('web.tables.index') }}">Mesas</a>

@@ -5,17 +5,16 @@ namespace App\Http\Controllers\Web;
 use App\Domain\Table\TableService;
 use App\Enums\TableStatus;
 use App\Http\Controllers\Controller;
-use App\Models\Branch;
 use App\Models\DiningTable;
+use App\Support\Tenancy\BranchContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class TableController extends Controller
 {
-    public function __construct(private readonly TableService $tableService)
-    {
-    }
+    public function __construct(private readonly TableService $tableService) {}
 
     public function index(): View
     {
@@ -34,7 +33,7 @@ class TableController extends Controller
             'capacity' => ['required', 'integer', 'min:1', 'max:20'],
         ]);
 
-        $validated['branch_id'] = auth()->user()->branch_id ?? Branch::query()->value('id');
+        $validated['branch_id'] = BranchContext::currentId();
         $validated['status'] = TableStatus::Free;
 
         $this->tableService->create($validated);
@@ -45,7 +44,7 @@ class TableController extends Controller
     public function updateStatus(Request $request, int $tableId): RedirectResponse
     {
         $validated = $request->validate([
-            'status' => ['required', 'in:libre,reservada,ocupada,limpieza'],
+            'status' => ['required', Rule::enum(TableStatus::class)],
         ]);
 
         $table = DiningTable::query()->findOrFail($tableId);

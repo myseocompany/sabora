@@ -9,6 +9,7 @@ use App\Models\Product;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class OrderPaymentFlowTest extends TestCase
@@ -20,41 +21,38 @@ class OrderPaymentFlowTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $admin = User::query()->where('email', 'admin@sabora.test')->firstOrFail();
+        Sanctum::actingAs($admin);
         $table = DiningTable::query()->firstOrFail();
         $product = Product::query()->firstOrFail();
         $customer = Customer::query()->firstOrFail();
 
-        $orderResponse = $this->withHeader('X-User-Id', (string) $admin->id)
-            ->postJson('/api/orders', [
-                'branch_id' => $table->branch_id,
-                'table_id' => $table->id,
-                'customer_id' => $customer->id,
-            ]);
+        $orderResponse = $this->postJson('/api/orders', [
+            'branch_id' => $table->branch_id,
+            'table_id' => $table->id,
+            'customer_id' => $customer->id,
+        ]);
 
         $orderResponse->assertCreated();
 
         $orderId = $orderResponse->json('id');
 
-        $this->withHeader('X-User-Id', (string) $admin->id)
-            ->postJson("/api/orders/{$orderId}/items", [
-                'product_id' => $product->id,
-                'qty' => 2,
-            ])
+        $this->postJson("/api/orders/{$orderId}/items", [
+            'product_id' => $product->id,
+            'qty' => 2,
+        ])
             ->assertOk()
             ->assertJsonPath('total', number_format((float) $product->price * 2, 2, '.', ''));
 
-        $chargeResponse = $this->withHeader('X-User-Id', (string) $admin->id)
-            ->postJson("/api/orders/{$orderId}/charge", [
-                'method' => 'efectivo',
-            ]);
+        $chargeResponse = $this->postJson("/api/orders/{$orderId}/charge", [
+            'method' => 'efectivo',
+        ]);
 
         $chargeResponse->assertOk();
 
         $order = Order::query()->findOrFail($orderId);
         $this->assertEquals('cerrado', $order->status->value);
 
-        $kpiResponse = $this->withHeader('X-User-Id', (string) $admin->id)
-            ->getJson('/api/dashboard/kpis');
+        $kpiResponse = $this->getJson('/api/dashboard/kpis');
 
         $kpiResponse->assertOk();
         $this->assertGreaterThan(0, (float) $kpiResponse->json('average_spend'));

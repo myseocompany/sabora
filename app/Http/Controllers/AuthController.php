@@ -18,13 +18,21 @@ class AuthController extends Controller
         }
 
         return response()->json([
+            'token' => $user->createToken('api')->plainTextToken,
+            'token_type' => 'Bearer',
             'user_id' => $user->id,
             'tenant_id' => $user->tenant_id,
             'name' => $user->name,
             'email' => $user->email,
             'roles' => $user->roles->pluck('slug')->values(),
-            'note' => 'Usa el header X-User-Id para autenticar llamadas API en este MVP.',
         ]);
+    }
+
+    public function logout(): JsonResponse
+    {
+        auth()->user()->currentAccessToken()?->delete();
+
+        return response()->json(['message' => 'Sesion cerrada.']);
     }
 
     public function me(): JsonResponse

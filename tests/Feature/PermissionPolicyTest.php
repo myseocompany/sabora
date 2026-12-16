@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class PermissionPolicyTest extends TestCase
@@ -18,28 +19,26 @@ class PermissionPolicyTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $teamMember = User::query()->where('email', 'team@sabora.test')->firstOrFail();
+        Sanctum::actingAs($teamMember);
         $table = DiningTable::query()->firstOrFail();
         $product = Product::query()->firstOrFail();
 
-        $orderId = $this->withHeader('X-User-Id', (string) $teamMember->id)
-            ->postJson('/api/orders', [
-                'branch_id' => $table->branch_id,
-                'table_id' => $table->id,
-            ])
+        $orderId = $this->postJson('/api/orders', [
+            'branch_id' => $table->branch_id,
+            'table_id' => $table->id,
+        ])
             ->assertCreated()
             ->json('id');
 
-        $this->withHeader('X-User-Id', (string) $teamMember->id)
-            ->postJson("/api/orders/{$orderId}/items", [
-                'product_id' => $product->id,
-                'qty' => 1,
-            ])
+        $this->postJson("/api/orders/{$orderId}/items", [
+            'product_id' => $product->id,
+            'qty' => 1,
+        ])
             ->assertOk();
 
-        $this->withHeader('X-User-Id', (string) $teamMember->id)
-            ->postJson("/api/orders/{$orderId}/charge", [
-                'method' => 'nequi',
-            ])
+        $this->postJson("/api/orders/{$orderId}/charge", [
+            'method' => 'nequi',
+        ])
             ->assertForbidden();
     }
 }

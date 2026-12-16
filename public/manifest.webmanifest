@@ -1,0 +1,15 @@
+{
+  "name": "Sabora",
+  "short_name": "Sabora",
+  "description": "Pedidos, cocina y caja para restaurantes.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a1a1a",
+  "theme_color": "#f6b100",
+  "lang": "es",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "687x687", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -28,7 +28,7 @@ class WebOrdersLatestActiveOrderTest extends TestCase
             'tenant_id' => $table->tenant_id,
             'branch_id' => $table->branch_id,
             'table_id' => $table->id,
-            'status' => OrderStatus::New,
+            'status' => OrderStatus::Closed,
             'total' => 24000,
             'opened_at' => now()->subHour(),
             'created_at' => now()->subHour(),

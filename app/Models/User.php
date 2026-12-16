@@ -3,18 +3,18 @@
 namespace App\Models;
 
 use App\Enums\RoleSlug;
-use App\Support\Tenancy\BelongsToTenant;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
+    use HasApiTokens;
     use HasFactory;
     use Notifiable;
-    use BelongsToTenant;
 
     protected $fillable = [
         'tenant_id',
@@ -71,5 +71,16 @@ class User extends Authenticatable
         return $this->roles->contains(function (Role $role) use ($permissionKey) {
             return $role->permissions->contains(fn (Permission $permission) => $permission->key === $permissionKey);
         });
+    }
+
+    /** Primera pantalla util segun los permisos del usuario. */
+    public function homeRoute(): string
+    {
+        return match (true) {
+            $this->hasPermission('view_dashboard') => 'web.dashboard',
+            $this->hasPermission('create_orders') => 'web.orders.index',
+            $this->hasPermission('view_kitchen') => 'web.kitchen.index',
+            default => 'web.login',
+        };
     }
 }

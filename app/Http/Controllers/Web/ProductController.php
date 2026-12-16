@@ -4,17 +4,15 @@ namespace App\Http\Controllers\Web;
 
 use App\Domain\Product\ProductCatalogService;
 use App\Http\Controllers\Controller;
-use App\Models\Branch;
 use App\Models\Product;
+use App\Support\Tenancy\BranchContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function __construct(private readonly ProductCatalogService $productCatalogService)
-    {
-    }
+    public function __construct(private readonly ProductCatalogService $productCatalogService) {}
 
     public function index(): View
     {
@@ -33,7 +31,7 @@ class ProductController extends Controller
             'is_active' => ['nullable', 'boolean'],
         ]);
 
-        $validated['branch_id'] = auth()->user()->branch_id ?? Branch::query()->value('id');
+        $validated['branch_id'] = BranchContext::currentId();
         $validated['is_active'] = (bool) ($validated['is_active'] ?? true);
 
         $this->productCatalogService->create($validated);

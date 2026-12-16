@@ -4,12 +4,13 @@ namespace App\Http\Controllers\Web;
 
 use App\Enums\RoleSlug;
 use App\Http\Controllers\Controller;
-use App\Models\Branch;
 use App\Models\Role;
 use App\Models\User;
+use App\Support\Tenancy\BranchContext;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class UserController extends Controller
@@ -28,10 +29,9 @@ class UserController extends Controller
 
         return view('sabora.users', [
             'users' => $users,
-            'roleOptions' => [
-                RoleSlug::TeamMember->value => 'Miembro',
-                RoleSlug::TenantAdmin->value => 'Administrador',
-            ],
+            'roleOptions' => collect(RoleSlug::assignable())
+                ->mapWithKeys(fn (RoleSlug $role): array => [$role->value => $role->label()])
+                ->all(),
             'activeTenantId' => $tenantId,
         ]);
     }
@@ -50,10 +50,10 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:160', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'max:120'],
-            'role' => ['required', 'in:'.RoleSlug::TeamMember->value.','.RoleSlug::TenantAdmin->value],
+            'role' => ['required', Rule::in(array_map(fn (RoleSlug $role) => $role->value, RoleSlug::assignable()))],
         ]);
 
-        $branchId = auth()->user()?->branch_id ?? Branch::query()->value('id');
+        $branchId = BranchContext::currentId();
         $role = Role::query()->where('slug', $validated['role'])->firstOrFail();
 
         $user = User::query()->create([

@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Middleware\EnsureUserHasPermission;
-use App\Http\Middleware\ResolveApiUser;
 use App\Http\Middleware\SetTenantContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -19,10 +18,15 @@ return Application::configure(basePath: dirname(__DIR__))
     ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'api.user' => ResolveApiUser::class,
             'tenant' => SetTenantContext::class,
             'permission' => EnsureUserHasPermission::class,
         ]);
+
+        // El tenant debe estar fijado antes de resolver el route model binding.
+        $middleware->prependToPriorityList(
+            before: \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            prepend: SetTenantContext::class,
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

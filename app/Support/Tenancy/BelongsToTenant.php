@@ -9,11 +9,17 @@ trait BelongsToTenant
     public static function bootBelongsToTenant(): void
     {
         static::addGlobalScope('tenant', function (Builder $query): void {
+            $model = $query->getModel();
+
             if (! TenantContext::hasTenant()) {
+                // Falla cerrado: en peticiones HTTP sin tenant activo no se devuelve nada.
+                if (TenantContext::isStrict()) {
+                    $query->whereRaw('1 = 0');
+                }
+
                 return;
             }
 
-            $model = $query->getModel();
             $query->where($model->getTable().'.tenant_id', TenantContext::tenantId());
         });
 

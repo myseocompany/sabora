@@ -8,14 +8,23 @@ use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Product;
-use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
+        if (! $request->user()->hasPermission('view_dashboard')) {
+            $home = $request->user()->homeRoute();
+
+            abort_if($home === 'web.login', 403, 'No autorizado para la accion solicitada.');
+
+            return redirect()->route($home);
+        }
+
         $search = $request->string('search')->trim()->toString();
         $period = $request->string('period')->toString() ?: 'today';
 
