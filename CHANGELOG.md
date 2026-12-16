@@ -14,7 +14,8 @@ Este proyecto sigue un formato basado en Keep a Changelog y versionado semantico
 - Manifest PWA opcional (`public/manifest.webmanifest`), sin service worker.
 - `OrderService::recalculateTotal` como unica fuente del total (usada tambien por `PaymentService`).
 - Proteccion contra doble envio de formularios en la pantalla de pedidos.
-- Pruebas: 41 (antes 23).
+- Pruebas: 41 (antes 23); la suite tambien pasa contra MySQL 8. `tests/Concurrency/run.sh` verifica carreras reales con procesos simultaneos.
+- `database/data/botanazo-menu.csv`: menu de Botanazo (133 productos, 11 categorias) listo para la importacion CSV (Hito 4); las variantes (x3, x5, tamanos) son productos separados.
 
 ### Security (Sabora Lite — Hito 1)
 
@@ -29,6 +30,10 @@ Este proyecto sigue un formato basado en Keep a Changelog y versionado semantico
 - Zona horaria `America/Bogota`; `APP_DEBUG=false` por defecto en `.env.example`.
 - `PaymentMethod`/`TableStatus` centralizados en validaciones (`Rule::enum`).
 - `database/database.sqlite` deja de versionarse (`.gitignore`).
+
+### Changed
+
+- Historial de Git reescrito para eliminar `database/database.sqlite` (hashes `main` y `feature/sabora-lite` nuevos).
 
 ### Removed
 

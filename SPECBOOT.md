@@ -40,7 +40,7 @@ Casos típicos:
 
 `/verify` corre estos comandos en el orden indicado y solo reporta `PASS` si todos pasan. **Esta lista es el contrato: solo se declara aquí lo que el repo realmente implementa.** Si un verificador no existe, va en «Deuda declarada» abajo, no en la lista.
 
-1. **Tests**: `vendor/bin/phpunit` (o `vendor/bin/phpunit --filter=<slug>` si el spec declara filtro). Requisito: `composer install`; `phpunit.xml` ya define `APP_KEY` y SQLite en memoria.
+1. **Tests**: `vendor/bin/phpunit` (opcional contra MySQL: `DB_CONNECTION=mysql DB_PORT=3308 DB_DATABASE=sabora_test … vendor/bin/phpunit`) (o `vendor/bin/phpunit --filter=<slug>` si el spec declara filtro). Requisito: `composer install`; `phpunit.xml` ya define `APP_KEY` y SQLite en memoria.
 2. **Estilo PHP**: `vendor/bin/pint --test` sobre los archivos modificados (Laravel Pint está en `require-dev`).
 
 Un feature no sale del loop `/verify + /code_review → implement changes` hasta que pasen los verificadores y `/code_review` no arroje observaciones bloqueantes.
@@ -48,7 +48,7 @@ Un feature no sale del loop `/verify + /code_review → implement changes` hasta
 ### Deuda declarada
 
 - **Frontend (lint / typecheck / build) — NO existe.** La UI es Blade + CSS propio + Alpine; no hay TypeScript ni eslint. `/verify` no reporta esos pasos (ni `PASS` ni `N/A` silencioso).
-- **Concurrencia real**: SQLite en memoria no reproduce carreras. Las pruebas validan restricciones únicas de BD e idempotencia; las carreras reales se verifican contra MySQL en staging.
+- **Concurrencia real**: SQLite en memoria no reproduce carreras. Las pruebas validan restricciones únicas de BD e idempotencia; las carreras reales se verifican con `tests/Concurrency/run.sh` contra MySQL (manual, destructivo: hace `migrate:fresh`). Verificado el 2026-12-16 con 8 procesos simultáneos: 1 pedido por mesa, 1 comanda y 1 pago.
 - **Pint**: el código existente no se ha pasado completo por Pint; hasta sanearlo, `/verify` solo exige que los archivos tocados por el feature pasen.
 
 ## Convenciones

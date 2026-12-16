@@ -1,7 +1,7 @@
 ---
 slug: sabora-lite-seguridad
 title: Sabora Lite Hito 1 — Seguridad e integridad (P0)
-status: proposed
+status: applied
 created: 2026-12-16
 author: myseocompany
 ---

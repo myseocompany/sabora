@@ -1,0 +1,134 @@
+nombre,categoria,precio,descripcion,sku,activo
+Tacos Pastor (unidad),Tacos,8500,cerdo marinado con trozo de piña. Con cebolla y cilantro.,,1
+Tacos Pastor (x3),Tacos,23000,cerdo marinado con trozo de piña. Con cebolla y cilantro.,,1
+Tacos Pastor (x5),Tacos,39000,cerdo marinado con trozo de piña. Con cebolla y cilantro.,,1
+Tacos Pastor (x10),Tacos,77500,cerdo marinado con trozo de piña. Con cebolla y cilantro.,,1
+Tacos Carnitas (unidad),Tacos,8500,cerdo confitado. Con cebolla y cilantro.,,1
+Tacos Carnitas (x3),Tacos,23000,cerdo confitado. Con cebolla y cilantro.,,1
+Tacos Carnitas (x5),Tacos,39000,cerdo confitado. Con cebolla y cilantro.,,1
+Tacos Carnitas (x10),Tacos,77500,cerdo confitado. Con cebolla y cilantro.,,1
+Tacos Longaniza (x3),Tacos,26500,chorizo de cerdo. Con cebolla y cilantro.,,1
+Tacos Longaniza (x5),Tacos,44000,chorizo de cerdo. Con cebolla y cilantro.,,1
+Tacos Longaniza (x10),Tacos,87500,chorizo de cerdo. Con cebolla y cilantro.,,1
+Tacos Suadero (unidad),Tacos,8500,res confitada. Con cebolla y cilantro.,,1
+Tacos Suadero (x3),Tacos,23000,res confitada. Con cebolla y cilantro.,,1
+Tacos Suadero (x5),Tacos,39000,res confitada. Con cebolla y cilantro.,,1
+Tacos Suadero (x10),Tacos,77500,res confitada. Con cebolla y cilantro.,,1
+Tacos Tripa (unidad),Tacos,8500,chunchulla de res. Con cebolla y cilantro.,,1
+Tacos Tripa (x3),Tacos,23000,chunchulla de res. Con cebolla y cilantro.,,1
+Tacos Tripa (x5),Tacos,39000,chunchulla de res. Con cebolla y cilantro.,,1
+Tacos Tripa (x10),Tacos,77500,chunchulla de res. Con cebolla y cilantro.,,1
+Tacos Birria (unidad),Tacos,9000,res a cocción lenta. Con cebolla y cilantro.,,1
+Tacos Birria (x3),Tacos,26500,res a cocción lenta. Con cebolla y cilantro.,,1
+Tacos Birria (x5),Tacos,44000,res a cocción lenta. Con cebolla y cilantro.,,1
+Tacos Birria (x10),Tacos,86500,res a cocción lenta. Con cebolla y cilantro.,,1
+Tacos Campechano (unidad),Tacos,8500,suadero con longaniza. Con cebolla y cilantro.,,1
+Tacos Campechano (x3),Tacos,23000,suadero con longaniza. Con cebolla y cilantro.,,1
+Tacos Campechano (x5),Tacos,39000,suadero con longaniza. Con cebolla y cilantro.,,1
+Tacos Campechano (x10),Tacos,77500,suadero con longaniza. Con cebolla y cilantro.,,1
+Tacos Pollo (x3),Tacos,29500,Con cebolla y cilantro.,,1
+Tacos Pollo (x5),Tacos,49000,Con cebolla y cilantro.,,1
+Tacos Pollo (x10),Tacos,96500,Con cebolla y cilantro.,,1
+Queso adicional en tacos,Tacos,1000,Por unidad,,1
+"Burrito Tripa, carnitas o pastor",Burritos,26000,"Tortilla de harina, frijoles refritos, pico de gallo, pimentón, mozzarella, guacamole y carne.",,1
+"Burrito Suadero, pollo o longaniza",Burritos,28000,"Tortilla de harina, frijoles refritos, pico de gallo, pimentón, mozzarella, guacamole y carne.",,1
+Burrito Mixto (dos carnes),Burritos,28000,"Tortilla de harina, frijoles refritos, pico de gallo, pimentón, mozzarella, guacamole y carne.",,1
+Burrito Birria,Burritos,29000,"Tortilla de harina, frijoles refritos, pico de gallo, pimentón, mozzarella, guacamole y carne.",,1
+Burro especial,Burritos,33000,"Gratinado con costra de queso, guacamole, pico de gallo y crema agria",,1
+Quesadilla Solo queso (solita),Quesadillas,18000,,,1
+Quesadilla Solo queso (acompañada),Quesadillas,22000,"Acompañada: elige 2 entre guacamole, crema agria y pico de gallo",,1
+Quesadilla Sincronizada jamón de cerdo (solita),Quesadillas,18000,,,1
+Quesadilla Sincronizada jamón de cerdo (acompañada),Quesadillas,22000,"Acompañada: elige 2 entre guacamole, crema agria y pico de gallo",,1
+"Quesadilla Carnitas, pastor o tripa (solita)",Quesadillas,19000,,,1
+"Quesadilla Carnitas, pastor o tripa (acompañada)",Quesadillas,23000,"Acompañada: elige 2 entre guacamole, crema agria y pico de gallo",,1
+"Quesadilla Suadero, pollo o longaniza (solita)",Quesadillas,20000,,,1
+"Quesadilla Suadero, pollo o longaniza (acompañada)",Quesadillas,24000,"Acompañada: elige 2 entre guacamole, crema agria y pico de gallo",,1
+Quesadilla Maya (frijol refrito y carne) (solita),Quesadillas,22000,,,1
+Quesadilla Maya (frijol refrito y carne) (acompañada),Quesadillas,26000,"Acompañada: elige 2 entre guacamole, crema agria y pico de gallo",,1
+Quesadilla Quesabirria (solita),Quesadillas,23000,,,1
+Quesadilla Quesabirria (acompañada),Quesadillas,27000,"Acompañada: elige 2 entre guacamole, crema agria y pico de gallo",,1
+Quesadilla Mixta dos carnes (solita),Quesadillas,22000,,,1
+Quesadilla Mixta dos carnes (acompañada),Quesadillas,26000,"Acompañada: elige 2 entre guacamole, crema agria y pico de gallo",,1
+Guacamole,Adicionales,4000,,,1
+Crema agria,Adicionales,4000,,,1
+Pico de gallo,Adicionales,4000,,,1
+Tortilla (unidad),Adicionales,1500,,,1
+"Chilaquiles especiales Tripa, carnitas o pastor",Especiales,33000,"Totopos en salsa roja, crema fresca, cebolla, queso, huevo y cilantro",,1
+"Chilaquiles especiales Suadero, longaniza o pollo",Especiales,35000,"Totopos en salsa roja, crema fresca, cebolla, queso, huevo y cilantro",,1
+Chilaquiles especiales Birria,Especiales,37000,"Totopos en salsa roja, crema fresca, cebolla, queso, huevo y cilantro",,1
+"Alambre Tripa, carnitas o pastor",Especiales,35000,"Carne, cebolla, pimentones y mozzarella con tortilla de maíz y guacamole",,1
+"Alambre Suadero, longaniza o pollo",Especiales,37000,"Carne, cebolla, pimentones y mozzarella con tortilla de maíz y guacamole",,1
+Alambre Birria,Especiales,39000,"Carne, cebolla, pimentones y mozzarella con tortilla de maíz y guacamole",,1
+"Cazuela de queso Tripa, carnitas o pastor",Especiales,34000,Queso fundido con guacamole y tortillas,,1
+"Cazuela de queso Suadero, longaniza o pollo",Especiales,36000,Queso fundido con guacamole y tortillas,,1
+Cazuela de queso Birria,Especiales,38000,Queso fundido con guacamole y tortillas,,1
+"Costra de queso Tripa, carnitas o pastor",Especiales,34000,"Queso fundido con guacamole, tortillas y chicharrón de queso",,1
+"Costra de queso Suadero, longaniza o pollo",Especiales,36000,"Queso fundido con guacamole, tortillas y chicharrón de queso",,1
+Costra de queso Birria,Especiales,38000,"Queso fundido con guacamole, tortillas y chicharrón de queso",,1
+Tacos vegetarianos,Vegetariano,26000,"3 tortillas con frijol refrito, pimentón, costra de queso, guacamole y pico de gallo",,1
+Quesadilla vegetariana,Vegetariano,18000,,,1
+Quesadilla Azteca,Vegetariano,20000,"Queso, pimentón y frijol refrito",,1
+Nachos vegetarianos,Vegetariano,28000,,,1
+Burro vegetariano,Vegetariano,26000,,,1
+Elote,Vegetariano,9000,,,1
+Esquite,Vegetariano,8000,,,1
+Almuerzo chilaquiles,Almuerzo Botanazo,29000,"Pollo, suadero o pastor, huevo frito, arroz mexicano, guacamole, frijoles refritos y agua de horchata o jamaica",,1
+Almuerzo enchiladas rojas,Almuerzo Botanazo,29000,"3 tortillas de pollo con salsa mexicana, crema, lechuga y mozzarella; mismos acompañamientos",,1
+"Nachos Tripa, carnitas o pastor (personal)",Antojitos,16000,"Totopos con queso fundido, frijoles refritos, pico de gallo, crema, cheddar, carne y jalapeños",,1
+"Nachos Tripa, carnitas o pastor (para compartir)",Antojitos,29000,"Totopos con queso fundido, frijoles refritos, pico de gallo, crema, cheddar, carne y jalapeños",,1
+"Nachos Suadero, pollo o longaniza (personal)",Antojitos,17000,"Totopos con queso fundido, frijoles refritos, pico de gallo, crema, cheddar, carne y jalapeños",,1
+"Nachos Suadero, pollo o longaniza (para compartir)",Antojitos,30000,"Totopos con queso fundido, frijoles refritos, pico de gallo, crema, cheddar, carne y jalapeños",,1
+Nachos Botanazo (personal),Antojitos,19000,"Totopos con queso fundido, frijoles refritos, pico de gallo, crema, cheddar, carne y jalapeños",,1
+Nachos Botanazo (para compartir),Antojitos,32000,"Totopos con queso fundido, frijoles refritos, pico de gallo, crema, cheddar, carne y jalapeños",,1
+Nachos Birria (personal),Antojitos,18000,"Totopos con queso fundido, frijoles refritos, pico de gallo, crema, cheddar, carne y jalapeños",,1
+Nachos Birria (para compartir),Antojitos,32000,"Totopos con queso fundido, frijoles refritos, pico de gallo, crema, cheddar, carne y jalapeños",,1
+"Dorilocos Tripa, carnitas o pastor",Antojitos,21000,"Doritos con carne, cheddar, salsa de maíz, mozzarella, crema y pico de gallo",,1
+"Dorilocos Suadero, pollo o longaniza",Antojitos,22000,"Doritos con carne, cheddar, salsa de maíz, mozzarella, crema y pico de gallo",,1
+Dorilocos Birria,Antojitos,24000,"Doritos con carne, cheddar, salsa de maíz, mozzarella, crema y pico de gallo",,1
+Dorielote,Antojitos,15000,"Mazorca con mayonesa, cheddar y Doritos o Takis triturados",,1
+Takiselote,Antojitos,15000,"Mazorca con mayonesa, cheddar y Doritos o Takis triturados",,1
+Elote con carne (Doritos/Takis),Antojitos,20000,"Mazorca con mayonesa, cheddar y Doritos o Takis triturados",,1
+Elote Flamin' Hot (picante),Antojitos,26000,"Mazorca con mayonesa, cheddar y Doritos o Takis triturados",,1
+Elote birria,Antojitos,29000,"Mazorca con mayonesa, cheddar y Doritos o Takis triturados",,1
+Elote Botanazo,Antojitos,28000,"Mazorca con mayonesa, cheddar y Doritos o Takis triturados",,1
+Doriesquites,Antojitos,8000,"Maíz tierno con mayonesa, queso, limón y toppings",,1
+Takisesquites,Antojitos,8000,"Maíz tierno con mayonesa, queso, limón y toppings",,1
+Esquites con carne,Antojitos,20000,"Maíz tierno con mayonesa, queso, limón y toppings",,1
+Esquites birria,Antojitos,24000,"Maíz tierno con mayonesa, queso, limón y toppings",,1
+Esquites dos carnes,Antojitos,22000,"Maíz tierno con mayonesa, queso, limón y toppings",,1
+Esquites Flamin' Hot (picante),Antojitos,23000,"Maíz tierno con mayonesa, queso, limón y toppings",,1
+Volcán con carne,Antojitos,32000,"Maíz tierno con mayonesa, queso, limón y toppings",,1
+Bombata (chica),Bebidas,13000,"Frappé tipo malteada con perlas explosivas. Sabores: fresa, mango, maracuyá, piña",,1
+Bombata (mediana),Bebidas,15000,"Frappé tipo malteada con perlas explosivas. Sabores: fresa, mango, maracuyá, piña",,1
+Bombata (grande),Bebidas,17000,"Frappé tipo malteada con perlas explosivas. Sabores: fresa, mango, maracuyá, piña",,1
+Chamoyada (chica),Bebidas,12000,"Frappé en agua con perlas y chamoy. Sabores: fresa, mango, maracuyá, piña",,1
+Chamoyada (mediana),Bebidas,14000,"Frappé en agua con perlas y chamoy. Sabores: fresa, mango, maracuyá, piña",,1
+Chamoyada (grande),Bebidas,16000,"Frappé en agua con perlas y chamoy. Sabores: fresa, mango, maracuyá, piña",,1
+Agua fresca (chica),Bebidas,8000,Horchata o jamaica,,1
+Agua fresca (mediana),Bebidas,9000,Horchata o jamaica,,1
+Agua fresca (grande),Bebidas,10000,Horchata o jamaica,,1
+Limonada,Bebidas,10000,,,1
+Coca-Cola,Bebidas,6000,,,1
+Quatro,Bebidas,6000,,,1
+Bretaña,Bebidas,7000,,,1
+Postre de la semana,Bebidas,17000,,,1
+Chamoy o perlas extra,Bebidas,2000,,,1
+Margarita tradicional,Cócteles,26000,,,1
+Margarita fresa,Cócteles,28000,,,1
+Margarita chelada,Cócteles,29000,,,1
+Paloma,Cócteles,18000,,,1
+Charro negro,Cócteles,18000,,,1
+Piña colada,Cócteles,29000,,,1
+Cuba libre,Cócteles,22000,,,1
+Seda Azteca,Cócteles,29000,,,1
+ChamoChela,Cócteles,23000,,,1
+Coronita,Cervezas,7000,,,1
+Corona,Cervezas,8000,,,1
+Sol,Cervezas,8000,,,1
+Club Dorada,Cervezas,8000,,,1
+Michelada tradicional Corona,Cervezas,9000,"Escarchada con chamoy, tajín y limón",,1
+Michelada tradicional Club Dorada,Cervezas,9000,"Escarchada con chamoy, tajín y limón",,1
+Michelada tradicional Sol,Cervezas,9000,"Escarchada con chamoy, tajín y limón",,1
+Michelada mexicana Corona,Cervezas,15000,"Escarchada con chamoy, tajín y limón",,1
+Michelada mexicana Club Dorada,Cervezas,15000,"Escarchada con chamoy, tajín y limón",,1
+Michelada mexicana Sol,Cervezas,15000,"Escarchada con chamoy, tajín y limón",,1

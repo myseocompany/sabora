@@ -383,4 +383,4 @@ ERP, partida doble, inventario avanzado, costeo de recetas, facturaci√≥n electr√
 | U.1 Pulido movil (interaccion sin recarga) | **Pendiente**: mejora para v2 del flujo de pedido |
 | Impresion termica | Fuera de alcance (opcional futuro) |
 
-Pendientes operativos: reescritura de historial Git (autorizada, sin ejecutar), `composer audit` (128 avisos), prueba de concurrencia real en MySQL.
+Hecho: historial Git reescrito (sin `database.sqlite`), pruebas y concurrencia real verificadas en MySQL 8 (OrbStack, contenedor `sabora-mysql`, puerto 3308). Pendientes operativos: `composer audit` (128 avisos), prueba manual en navegadores de cocina/caja/celular, menu de Botanazo por cargar (`database/data/botanazo-menu.csv`).

@@ -8,6 +8,8 @@ verified_at: 2026-12-16
 | Verificador | Comando | Resultado | Notas |
 |---|---|---|---|
 | Tests | `vendor/bin/phpunit` | PASS | 41 tests, 203 aserciones |
+| Tests (MySQL 8) | `DB_CONNECTION=mysql … vendor/bin/phpunit` | PASS | 41 tests, 203 aserciones |
+| Concurrencia real | `tests/Concurrency/run.sh 8` | PASS | 1 pedido por mesa, 1 comanda y 1 pago con 8 procesos |
 | Estilo PHP | `vendor/bin/pint --test` (archivos modificados) | PASS | 68 archivos |
 
 > No hay verificador de lint ni typecheck frontend: ver «Deuda declarada» en `SPECBOOT.md`.
@@ -30,4 +32,3 @@ verified_at: 2026-12-16
 
 ## No verificado
 - Comportamiento visual y del JS en navegador real (iMac/portátil antiguos, celular): requiere prueba manual (README).
-- Concurrencia real en MySQL.

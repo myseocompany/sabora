@@ -51,6 +51,21 @@ php artisan sabora:create-owner
 - Modulos web para POS, mesas, productos y clientes (`/app/*`).
 - Navegacion condicionada por permisos del usuario.
 
+## Base de datos local con MySQL (OrbStack / Docker)
+
+SQLite sirve para empezar, pero las carreras reales (doble cobro, doble pedido) solo se prueban con MySQL:
+
+```bash
+docker run -d --name sabora-mysql --restart unless-stopped \
+  -e MYSQL_ROOT_PASSWORD=<elige-una-clave> -p 127.0.0.1:3308:3306 \
+  -v sabora-mysql-data:/var/lib/mysql mysql:8.0
+# crear las bases `sabora` y `sabora_test` (utf8mb4_unicode_ci) y en .env:
+# DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3308 DB_DATABASE=sabora DB_USERNAME=root DB_PASSWORD=<la-clave>
+```
+
+- Pruebas contra MySQL: `DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3308 DB_DATABASE=sabora_test DB_USERNAME=root DB_PASSWORD=<clave> vendor/bin/phpunit`.
+- Concurrencia real (destructivo, usa `migrate:fresh`): `DB_HOST=127.0.0.1 DB_PORT=3308 DB_DATABASE=sabora DB_USERNAME=root DB_PASSWORD=<clave> tests/Concurrency/run.sh 8`.
+
 ## Operacion por estaciones (piloto)
 
 Todo funciona desde el navegador; no se instala nada. Cada estacion inicia sesion con su propio usuario:

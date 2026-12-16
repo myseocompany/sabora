@@ -1,7 +1,7 @@
 ---
 slug: sabora-lite-piso-cocina
 title: Sabora Lite Hito 2 — Modalidades de pedido, comandas y KDS web
-status: proposed
+status: applied
 created: 2026-12-16
 author: myseocompany
 ---
