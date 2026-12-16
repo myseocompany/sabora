@@ -13,16 +13,23 @@ class AuditLog extends Model
 
     protected $fillable = [
         'tenant_id',
+        'branch_id',
         'user_id',
         'action',
         'subject_type',
         'subject_id',
+        'ip',
+        'user_agent',
         'payload',
+        'before',
+        'after',
         'created_at',
     ];
 
     protected $casts = [
         'payload' => 'array',
+        'before' => 'array',
+        'after' => 'array',
         'created_at' => 'datetime',
     ];
 }

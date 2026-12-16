@@ -4,6 +4,40 @@ Este proyecto sigue un formato basado en Keep a Changelog y versionado semantico
 
 ## [Unreleased]
 
+### Added (Sabora Lite — Hito 2: modalidades, comandas y cocina)
+
+- Modalidades de pedido: `mesa`, `domicilio` y `llevar`. Domicilio y para llevar no requieren mesa ni cliente registrado (`orders.table_id` nullable); domicilio guarda nombre, telefono, direccion, observaciones y costo de envio, que entra al total.
+- Estados separados: preparacion (comanda), entrega (`delivery_status`) y pago (`payment_status`). `orders.status` queda como estado legado.
+- Comandas (`kitchen_tickets`) con "Enviar a cocina" idempotente: solo se envian items nuevos (comandas adicionales), items con observacion, cancelacion de items con trazabilidad (no se borran ni suman al total).
+- Pantalla de cocina `/app/kitchen`: polling por version (5 s, 15 s con pestana oculta), sonido tras activacion, alerta visual, cronometro, botones grandes, pantalla completa, indicador de conexion y recuperacion automatica. Sin dependencias ni WebSockets.
+- Roles `mesero`, `cocina`, `cajero` con permisos explicitos (`send_to_kitchen`, `view_kitchen`, `update_kitchen_status`, `void_order_item`); cada rol aterriza en su pantalla.
+- Manifest PWA opcional (`public/manifest.webmanifest`), sin service worker.
+- `OrderService::recalculateTotal` como unica fuente del total (usada tambien por `PaymentService`).
+- Proteccion contra doble envio de formularios en la pantalla de pedidos.
+- Pruebas: 41 (antes 23).
+
+### Security (Sabora Lite — Hito 1)
+
+- Autenticacion API con Laravel Sanctum (token Bearer); se elimina el header inseguro `X-User-Id`. `X-Tenant-Id` solo aplica a `super_admin`.
+- Limite de intentos (5/min) en login web y API.
+- Aislamiento por tenant a prueba de fallos: sin tenant activo las consultas no devuelven filas; el tenant se fija antes del route model binding; `ensureTenantAccess` compara contra el tenant activo. Reglas `exists` de FormRequests y controladores limitadas al tenant (`TenantRules`). `User` deja de usar el scope global.
+- Sucursal operativa centralizada en `BranchContext` (reemplaza `Branch::query()->value('id')`).
+- Pedidos: apertura bajo bloqueo de mesa y restriccion UNIQUE `orders.active_table_key`; items bajo bloqueo del pedido y validacion de sucursal.
+- Cobros: bloqueo del pedido, total recalculado dentro de la transaccion, monto obligatoriamente igual al total, restriccion UNIQUE `payments.active_order_key`.
+- Auditoria ampliada (`branch_id`, IP, user agent, antes/despues) con tenant tomado del contexto.
+- Seeder dividido: `RolesAndPermissionsSeeder` (siempre) y `DemoSeeder` (solo local/testing; bloqueado en produccion). Nuevo comando `sabora:create-owner`.
+- Zona horaria `America/Bogota`; `APP_DEBUG=false` por defecto en `.env.example`.
+- `PaymentMethod`/`TableStatus` centralizados en validaciones (`Rule::enum`).
+- `database/database.sqlite` deja de versionarse (`.gitignore`).
+
+### Removed
+
+- Vistas huerfanas de otro proyecto (Breeze, billing, projects, tasks, timer, etc.) y capturas `reference/`.
+
+### Tests
+
+- 23 pruebas (antes 4): regresion de seguridad, aislamiento de tenant, integridad de pedidos/pagos y comando de propietario. `tests/Unit` y `APP_KEY` de pruebas agregados para que `vendor/bin/phpunit` corra.
+
 ### Added
 
 - Base documental inicial en raiz (`README`, `AGENTS`, `CONTRIBUTING`, `SECURITY`, `CODE_OF_CONDUCT`, `LICENSE`).

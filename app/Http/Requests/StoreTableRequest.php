@@ -2,7 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\TableStatus;
+use App\Support\Tenancy\TenantRules;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreTableRequest extends FormRequest
 {
@@ -14,10 +17,10 @@ class StoreTableRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'branch_id' => ['required', 'integer', 'exists:branches,id'],
+            'branch_id' => ['required', 'integer', TenantRules::exists('branches')],
             'name' => ['required', 'string', 'max:60'],
             'capacity' => ['required', 'integer', 'min:1', 'max:20'],
-            'status' => ['nullable', 'in:libre,reservada,ocupada,limpieza'],
+            'status' => ['nullable', Rule::enum(TableStatus::class)],
         ];
     }
 }

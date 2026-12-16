@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Web;
 
 use App\Domain\Customer\CustomerService;
 use App\Http\Controllers\Controller;
-use App\Models\Branch;
 use App\Models\Customer;
+use App\Support\Tenancy\BranchContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -13,9 +13,7 @@ use Illuminate\View\View;
 
 class CustomerController extends Controller
 {
-    public function __construct(private readonly CustomerService $customerService)
-    {
-    }
+    public function __construct(private readonly CustomerService $customerService) {}
 
     public function index(Request $request): View
     {
@@ -47,7 +45,7 @@ class CustomerController extends Controller
             'last_touch' => ['nullable', 'string', 'max:50'],
         ]);
 
-        $validated['branch_id'] = auth()->user()->branch_id ?? Branch::query()->value('id');
+        $validated['branch_id'] = BranchContext::currentId();
         $validated['phone'] = trim((string) ($validated['phone'] ?? ''));
 
         if ($validated['phone'] === '') {

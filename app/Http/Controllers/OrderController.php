@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Domain\Order\OrderService;
 use App\Domain\Payment\PaymentService;
+use App\Enums\OrderType;
 use App\Http\Requests\AddOrderItemRequest;
 use App\Http\Requests\ChargeOrderRequest;
 use App\Http\Requests\CreateOrderRequest;
 use App\Models\DiningTable;
 use App\Models\Order;
 use App\Models\Product;
+use App\Support\Tenancy\BranchContext;
 use Illuminate\Http\JsonResponse;
 use RuntimeException;
 
@@ -18,8 +20,7 @@ class OrderController extends Controller
     public function __construct(
         private readonly OrderService $orderService,
         private readonly PaymentService $paymentService,
-    ) {
-    }
+    ) {}
 
     public function index(): JsonResponse
     {
@@ -30,14 +31,21 @@ class OrderController extends Controller
 
     public function store(CreateOrderRequest $request): JsonResponse
     {
-        $table = DiningTable::query()->findOrFail($request->integer('table_id'));
-        $this->ensureTenantAccess($table);
+        $type = OrderType::tryFrom($request->string('type')->toString()) ?? OrderType::Table;
+        $table = null;
+
+        if ($request->filled('table_id')) {
+            $table = DiningTable::query()->findOrFail($request->integer('table_id'));
+            $this->ensureTenantAccess($table);
+        }
 
         try {
-            $order = $this->orderService->createOrder(
-                branchId: $request->integer('branch_id'),
-                table: $table,
-                customerId: $request->integer('customer_id') ?: null,
+            $order = $this->orderService->open(
+                $type,
+                $request->integer('branch_id') ?: ($table ? (int) $table->branch_id : BranchContext::currentId()),
+                $type->requiresTable() ? $table : null,
+                $request->integer('customer_id') ?: null,
+                $request->safe()->only(['customer_name', 'customer_phone', 'delivery_address', 'delivery_notes', 'delivery_fee']),
             );
         } catch (RuntimeException $exception) {
             return response()->json(['message' => $exception->getMessage()], 422);

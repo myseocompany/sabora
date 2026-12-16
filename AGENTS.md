@@ -19,6 +19,10 @@ Este archivo define reglas operativas para agentes IA que editan este repositori
 3. Ejecutar cambios pequenos y verificables.
 4. Reportar limites, riesgos o bloqueos de forma explicita.
 
+## Ciclo de desarrollo
+
+Las features no triviales siguen `SPECBOOT.md` (artefactos en `specs/`).
+
 ## Ubicacion de soporte IA
 
 - `.ia/prompts/`: prompts reutilizables.

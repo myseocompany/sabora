@@ -38,7 +38,7 @@ class AuthController extends Controller
             }
         }
 
-        return redirect()->intended(route('web.dashboard'));
+        return redirect()->intended(route($user->homeRoute()));
     }
 
     public function switchTenant(Request $request): RedirectResponse

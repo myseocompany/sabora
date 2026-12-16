@@ -68,10 +68,10 @@ Construir un SaaS multi-tenant para restaurantes casuales pequeños que aumente 
 ## 4) Arquitectura por capas
 
 ### 4.1 Capa de presentación
-- **Filament Admin Panel** (backoffice):
+- **Blade + CSS propio** (`resources/views/sabora/*`); Filament/Livewire no estan instalados (decision vigente: mantener Blade + Alpine). Backoffice:
   - Gestión de tenants, sucursales, usuarios, clientes, mesas, productos, reservas, pedidos, pagos, campañas.
 - **Tailwind CSS** para UI consistente.
-- Enfoque SSR + componentes Livewire de Filament.
+- Enfoque SSR con Alpine.js para interacciones puntuales.
 
 ### 4.2 Capa de aplicación
 - `Controllers / Livewire / Filament Resources` delegan toda lógica de negocio a servicios.
@@ -329,3 +329,16 @@ app/
 - Sin split bill, sin impuestos/propina, sin facturación electrónica en MVP.
 - Permiso de cobro configurable por rol.
 - Fuera de MVP SaaS: billing, planes, autosignup, onboarding automático y subdominios por tenant.
+
+## Seguridad e integridad (vigente desde Sabora Lite Hito 1)
+- API: Sanctum (Bearer). Web: sesion. Ningun header identifica usuarios.
+- Tenancy fail-closed: `SetTenantContext` activa modo estricto; `BelongsToTenant` devuelve vacio si no hay tenant. Jobs/comandos fijan el tenant explicitamente.
+- Unicidad en BD: `orders.active_table_key` (un pedido abierto por mesa) y `payments.active_order_key` (un pago vigente por pedido); los servicios ademas bloquean filas (`lockForUpdate`) dentro de transacciones.
+- Zona horaria de negocio: `America/Bogota`; fechas se almacenan en la zona de la aplicacion.
+
+## Pedidos, comandas y cocina (Sabora Lite Hito 2)
+- `orders.type`: `mesa | domicilio | llevar`. Solo `mesa` exige mesa y esta limitada a un pedido activo (`active_table_key`).
+- Tres estados independientes: preparacion (`kitchen_tickets.status`), entrega (`orders.delivery_status`, solo no-mesa) y pago (`orders.payment_status`). `orders.status` es legado (cierre/mesa).
+- `OrderService` es el unico lugar donde se calcula el total (`recalculateTotal`: items vigentes + envio). `KitchenService` crea comandas solo con items sin enviar y valida transiciones (`KitchenStatus::next`).
+- KDS: `GET /app/kitchen/feed?v=<version>` devuelve `changed:false` si nada cambio; el cliente hace polling (5 s) y no usa WebSockets.
+- Roles: `mesero`, `cocina`, `cajero` (ver `RolesAndPermissionsSeeder`, unica fuente de roles/permisos).

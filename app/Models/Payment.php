@@ -10,13 +10,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Payment extends Model
 {
-    use HasFactory;
     use BelongsToTenant;
+    use HasFactory;
 
     protected $fillable = [
         'tenant_id',
         'branch_id',
         'order_id',
+        'active_order_key',
         'method',
         'amount',
         'paid_at',

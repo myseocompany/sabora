@@ -13,9 +13,10 @@ use App\Http\Controllers\TableController;
 use App\Http\Controllers\WaitlistController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/login', [AuthController::class, 'login'])->name('api.login');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('api.login');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 
-Route::middleware(['api.user', 'tenant'])->group(function (): void {
+Route::middleware(['auth:sanctum', 'tenant'])->group(function (): void {
     Route::get('/me', [AuthController::class, 'me']);
 
     Route::get('/customers', [CustomerController::class, 'index'])->middleware('permission:manage_customers');

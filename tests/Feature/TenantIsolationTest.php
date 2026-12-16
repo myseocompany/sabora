@@ -11,6 +11,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class TenantIsolationTest extends TestCase
@@ -46,8 +47,9 @@ class TenantIsolationTest extends TestCase
 
         $customer = Customer::query()->firstOrFail();
 
-        $this->withHeader('X-User-Id', (string) $otherUser->id)
-            ->getJson("/api/customers/{$customer->id}")
+        Sanctum::actingAs($otherUser);
+
+        $this->getJson("/api/customers/{$customer->id}")
             ->assertNotFound();
     }
 }

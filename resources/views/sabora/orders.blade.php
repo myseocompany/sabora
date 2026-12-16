@@ -307,6 +307,24 @@
         font-size: 1.35rem;
     }
 
+    .quick-forms { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .quick-form { background: hsl(var(--card)); border: 1px solid hsl(var(--border, 0 0% 25%)); border-radius: 12px; padding: 12px 14px; }
+    .quick-form summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+    .quick-fields { display: grid; gap: 10px; margin-top: 8px; }
+    .quick-fields input { width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 10px; border: 1px solid #3a3a3a; background: #1c1c1c; color: inherit; font: inherit; }
+    .quick-fields .btn { min-height: 48px; }
+    .cart-note { font-size: .85rem; color: #f6b100; }
+    .cart-item.cancelled .cart-item-top { text-decoration: line-through; opacity: .55; }
+    .cart-item-tools { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .cart-item-tools input { flex: 1; min-width: 120px; min-height: 40px; padding: 6px 10px; border-radius: 8px; border: 1px solid #3a3a3a; background: #1c1c1c; color: inherit; font: inherit; }
+    .cart-item-tools button { min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid #3a3a3a; background: #262626; color: inherit; cursor: pointer; font: inherit; }
+    .sent-tag { font-size: .75rem; padding: 1px 8px; border-radius: 6px; background: #14532d; color: #bbf7d0; }
+    .unsent-tag { font-size: .75rem; padding: 1px 8px; border-radius: 6px; background: #78350f; color: #fde68a; }
+    .delivery-box { border: 1px solid #3a3a3a; border-radius: 12px; padding: 10px 12px; font-size: .9rem; display: grid; gap: 6px; margin-bottom: 10px; }
+    .delivery-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .delivery-actions button { min-height: 44px; flex: 1; border-radius: 10px; border: 1px solid #3a3a3a; background: #262626; color: inherit; cursor: pointer; font: inherit; }
+    .delivery-actions button.on { background: #f6b100; color: #1a1a1a; border-color: #f6b100; }
+    .btn-kitchen { width: 100%; min-height: 52px; margin-bottom: 10px; }
     .quick-table-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
@@ -899,9 +917,9 @@
 
 </style>
 
-@if(!$selectedTable)
+@if(!$selectedTable && !$selectedOrder)
     @php
-        $overviewOrders = $activeOrders->take(6);
+        $overviewOrders = $activeOrders->take(18);
         $todayTotal = max(1, (int) ($orderStats['today_total'] ?? 0));
         $todayClosed = (int) ($orderStats['today_closed'] ?? 0);
         $todayPercent = (int) ($orderStats['today_percent'] ?? 0);
@@ -973,10 +991,22 @@
                                 <span class="order-status-badge {{ $statusMeta['badge'] }}">{{ $statusMeta['label'] }}</span>
                             </div>
 
+                            @php
+                                $orderLinkParams = $order->table_id ? ['table' => $order->table_id] : ['order' => $order->id];
+                                $unsentCount = $order->items->whereNull('cancelled_at')->whereNull('kitchen_ticket_id')->count();
+                            @endphp
                             <div class="active-order-meta">
-                                <span>{{ $order->table?->name ?? 'Sin mesa' }}</span>
-                                <span>Personas {{ $order->table?->capacity ?? 0 }}</span>
+                                <span>{{ $order->label() }}</span>
+                                @if($order->table_id)
+                                    <span>Personas {{ $order->table?->capacity ?? 0 }}</span>
+                                @else
+                                    <span>Entrega: {{ $order->delivery_status?->label() ?? '—' }}</span>
+                                @endif
+                                <span>{{ $order->payment_status?->label() ?? 'Por cobrar' }}</span>
                                 <span>{{ $openedAt->format('H:i') }}</span>
+                                @if($unsentCount > 0)
+                                    <span style="color:#f6b100;">{{ $unsentCount }} sin enviar a cocina</span>
+                                @endif
                             </div>
 
                             <div class="active-order-ring-wrap">
@@ -1013,15 +1043,46 @@
                             </div>
 
                             <div class="active-order-actions">
-                                <a href="{{ route('web.orders.index', ['table' => $order->table_id]) }}" class="btn btn-primary active-order-main-btn {{ $statusMeta['button'] }}">
-                                    {{ $statusMeta['action'] }}
+                                <a href="{{ route('web.orders.index', $orderLinkParams) }}" class="btn btn-primary active-order-main-btn {{ $statusMeta['button'] }}">
+                                    Abrir pedido
                                 </a>
-                                <a href="{{ route('web.orders.index', ['table' => $order->table_id]) }}" class="active-order-link">Ver detalle</a>
                             </div>
                         </article>
                     @endforeach
                 </div>
             @endif
+        </section>
+
+        <section class="orders-quick-start">
+            <h3>Domicilio o Para llevar</h3>
+            @if($errors->has('order') || $errors->any())
+                <p style="color:#f87171;">{{ $errors->first() }}</p>
+            @endif
+            <div class="quick-forms">
+                <details class="quick-form" {{ old('type') === 'llevar' ? 'open' : '' }}>
+                    <summary>+ Pedido para llevar</summary>
+                    <form method="POST" action="{{ route('web.orders.quick') }}" class="quick-fields">
+                        @csrf
+                        <input type="hidden" name="type" value="llevar">
+                        <input type="text" name="customer_name" value="{{ old('type') === 'llevar' ? old('customer_name') : '' }}" placeholder="Nombre o identificador" maxlength="120" required>
+                        <input type="text" name="delivery_notes" placeholder="Observaciones (opcional)" maxlength="500">
+                        <button type="submit" class="btn btn-primary" data-once>Crear pedido</button>
+                    </form>
+                </details>
+                <details class="quick-form" {{ old('type') === 'domicilio' ? 'open' : '' }}>
+                    <summary>+ Domicilio</summary>
+                    <form method="POST" action="{{ route('web.orders.quick') }}" class="quick-fields">
+                        @csrf
+                        <input type="hidden" name="type" value="domicilio">
+                        <input type="text" name="customer_name" value="{{ old('type') === 'domicilio' ? old('customer_name') : '' }}" placeholder="Nombre del cliente" maxlength="120" required>
+                        <input type="tel" name="customer_phone" value="{{ old('customer_phone') }}" placeholder="Teléfono" maxlength="30" required>
+                        <input type="text" name="delivery_address" value="{{ old('delivery_address') }}" placeholder="Dirección de entrega" maxlength="255" required>
+                        <input type="text" name="delivery_notes" value="{{ old('delivery_notes') }}" placeholder="Observaciones (opcional)" maxlength="500">
+                        <input type="number" name="delivery_fee" value="{{ old('delivery_fee', 0) }}" placeholder="Costo del domicilio" min="0" step="500" inputmode="numeric">
+                        <button type="submit" class="btn btn-primary" data-once>Crear domicilio</button>
+                    </form>
+                </details>
+            </div>
         </section>
 
         <section class="orders-quick-start" id="orders-quick-start">
@@ -1095,21 +1156,26 @@
     @endif
 @else
     @php
+        $routeKey = $selectedTable ? ['table' => $selectedTable->id] : ['order' => $selectedOrder->id];
         $selectedOrderItems = $selectedOrder?->items ?? collect();
+        $unsentItems = $selectedOrderItems->filter(fn ($i) => ! $i->isCancelled() && $i->kitchen_ticket_id === null);
+        $deliveryFee = (float) ($selectedOrder?->delivery_fee ?? 0);
+        $canVoid = auth()->user()->hasPermission('void_order_item');
         $qtyByProductId = $selectedOrderItems
+            ->reject(fn ($i) => $i->isCancelled())
             ->groupBy('product_id')
             ->map(fn ($items) => (int) $items->sum('qty'));
         $defaultPaymentMethod = old('method', 'efectivo');
-        $subtotalAmount = (float) ($selectedOrder?->total ?? 0);
+        $subtotalAmount = (float) ($selectedOrder?->total ?? 0) - $deliveryFee;
         $taxAmount = 0.00;
-        $totalAmount = $subtotalAmount;
+        $totalAmount = $subtotalAmount + $deliveryFee;
     @endphp
     <section class="pos-shell">
         <div class="pos-main">
             <div class="pos-toolbar">
-                <a href="{{ route('web.orders.index') }}" class="pos-back">← Volver a Mesas</a>
+                <a href="{{ route('web.orders.index') }}" class="pos-back">← Volver</a>
                 <form method="GET" class="pos-search">
-                    <input type="hidden" name="table" value="{{ $selectedTable->id }}">
+                    <input type="hidden" name="{{ array_key_first($routeKey) }}" value="{{ reset($routeKey) }}">
                     @if($selectedCategoryId !== null)
                         <input type="hidden" name="category" value="{{ $selectedCategoryId }}">
                     @endif
@@ -1125,7 +1191,7 @@
                     <div class="menu-category-grid">
                         @foreach($menuCategories as $menuCategory)
                             @php
-                                $categoryRouteParams = ['table' => $selectedTable->id, 'category' => $menuCategory['id']];
+                                $categoryRouteParams = $routeKey + ['category' => $menuCategory['id']];
                                 if ($menuSearch !== '') {
                                     $categoryRouteParams['search'] = $menuSearch;
                                 }
@@ -1148,7 +1214,7 @@
                 @else
                     @if($selectedCategoryName)
                         @php
-                            $backToCategoriesParams = ['table' => $selectedTable->id];
+                            $backToCategoriesParams = $routeKey;
                             if ($menuSearch !== '') {
                                 $backToCategoriesParams['search'] = $menuSearch;
                             }
@@ -1182,6 +1248,7 @@
                     </div>
                 @endif
 
+                @if($selectedTable)
                 <section class="table-switch-board">
                     <div class="table-switch-title">Cambiar de Mesa</div>
                     <div class="table-switch-grid">
@@ -1208,6 +1275,7 @@
                         @endforeach
                     </div>
                 </section>
+                @endif
             </div>
         </div>
 
@@ -1215,7 +1283,7 @@
             <div class="pos-cart-head">
                 <div class="pos-cart-title-wrap">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"></path><path d="M8 6h8"></path><path d="M8 10h8"></path><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 14h6"></path><path d="M9 18h6"></path></svg>
-                    <div class="pos-cart-title">{{ $selectedTable->name }}</div>
+                    <div class="pos-cart-title">{{ $selectedOrder?->label() ?? $selectedTable?->name }}</div>
                 </div>
                 <div class="pos-cart-chip">{{ $selectedOrder ? 'Pedido #'.$selectedOrder->id : 'Sin pedido' }}</div>
                 <div class="cart-item-meta">{{ auth()->user()->name }}</div>
@@ -1225,12 +1293,40 @@
                 @if($selectedOrder && $selectedOrder->items->isNotEmpty())
                     <div class="cart-items">
                         @foreach($selectedOrder->items as $item)
-                            <article class="cart-item">
+                            <article class="cart-item {{ $item->isCancelled() ? 'cancelled' : '' }}">
                                 <div class="cart-item-top">
                                     <span>{{ $loop->iteration }}. {{ $item->product_name }} x{{ $item->qty }}</span>
-                                    <span>${{ number_format((float) $item->line_total, 2) }}</span>
+                                    <span>${{ number_format((float) $item->line_total, 0, ',', '.') }}</span>
                                 </div>
-                                <div class="cart-item-meta">${{ number_format((float) $item->unit_price, 2) }} each</div>
+                                <div class="cart-item-meta">
+                                    ${{ number_format((float) $item->unit_price, 0, ',', '.') }} c/u
+                                    @if($item->isCancelled())
+                                        · <strong>Cancelado:</strong> {{ $item->cancel_reason }}
+                                    @elseif($item->kitchen_ticket_id)
+                                        <span class="sent-tag">En cocina</span>
+                                    @else
+                                        <span class="unsent-tag">Sin enviar</span>
+                                    @endif
+                                </div>
+                                @if($item->note)
+                                    <div class="cart-note">⚠ {{ $item->note }}</div>
+                                @endif
+                                @if(! $item->isCancelled())
+                                    <div class="cart-item-tools">
+                                        <form method="POST" action="{{ route('web.orders.items.note', [$selectedOrder->id, $item->id]) }}" style="display:flex;gap:6px;flex:1;">
+                                            @csrf
+                                            <input type="text" name="note" value="{{ $item->note }}" placeholder="Observación (sin cebolla…)" maxlength="255">
+                                            <button type="submit">Guardar</button>
+                                        </form>
+                                        @if($canVoid)
+                                            <form method="POST" action="{{ route('web.orders.items.cancel', [$selectedOrder->id, $item->id]) }}" onsubmit="var r=prompt('Motivo de la cancelación'); if(!r){return false;} this.reason.value=r; return true;">
+                                                @csrf
+                                                <input type="hidden" name="reason" value="">
+                                                <button type="submit">Cancelar</button>
+                                            </form>
+                                        @endif
+                                    </div>
+                                @endif
                             </article>
                         @endforeach
                     </div>
@@ -1255,19 +1351,52 @@
                         <button type="submit" class="btn btn-primary" style="width: 100%;">Abrir Pedido</button>
                     </form>
                 @else
+                    @if($errors->has('order'))
+                        <p style="color:#f87171;margin:0 0 8px;">{{ $errors->first('order') }}</p>
+                    @endif
+
+                    @if($selectedOrder->type !== \App\Enums\OrderType::Table)
+                        <div class="delivery-box">
+                            <div><strong>{{ $selectedOrder->customer_name }}</strong> @if($selectedOrder->customer_phone) · {{ $selectedOrder->customer_phone }} @endif</div>
+                            @if($selectedOrder->delivery_address)<div>📍 {{ $selectedOrder->delivery_address }}</div>@endif
+                            @if($selectedOrder->delivery_notes)<div class="cart-note">{{ $selectedOrder->delivery_notes }}</div>@endif
+                            <div class="delivery-actions">
+                                @foreach($deliveryStatuses as $deliveryStatus)
+                                    @continue($deliveryStatus === \App\Enums\DeliveryStatus::Dispatched && $selectedOrder->type === \App\Enums\OrderType::Takeaway)
+                                    <form method="POST" action="{{ route('web.orders.delivery', $selectedOrder->id) }}" style="display:contents;">
+                                        @csrf
+                                        <input type="hidden" name="status" value="{{ $deliveryStatus->value }}">
+                                        <button type="submit" class="{{ $selectedOrder->delivery_status === $deliveryStatus ? 'on' : '' }}" data-once>{{ $deliveryStatus->label() }}</button>
+                                    </form>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    @if(auth()->user()->hasPermission('send_to_kitchen'))
+                        <form method="POST" action="{{ route('web.orders.send', $selectedOrder->id) }}">
+                            @csrf
+                            <button type="submit" class="btn btn-primary btn-kitchen" data-once {{ $unsentItems->isEmpty() ? 'disabled' : '' }}>
+                                {{ $unsentItems->isEmpty() ? 'Todo enviado a cocina' : 'Enviar a cocina ('.$unsentItems->sum('qty').')' }}
+                            </button>
+                        </form>
+                    @endif
+
                     <div class="summary-lines">
                         <div class="summary-line">
-                            <span>Subtotal</span>
-                            <strong>${{ number_format($subtotalAmount, 2) }}</strong>
+                            <span>Productos</span>
+                            <strong>${{ number_format($subtotalAmount, 0, ',', '.') }}</strong>
                         </div>
-                        <div class="summary-line">
-                            <span>Tax</span>
-                            <strong>${{ number_format($taxAmount, 2) }}</strong>
-                        </div>
+                        @if($deliveryFee > 0)
+                            <div class="summary-line">
+                                <span>Domicilio</span>
+                                <strong>${{ number_format($deliveryFee, 0, ',', '.') }}</strong>
+                            </div>
+                        @endif
                         <div class="summary-divider"></div>
                         <div class="summary-line total">
                             <span>Total</span>
-                            <span>${{ number_format($totalAmount, 2) }}</span>
+                            <span>${{ number_format($totalAmount, 0, ',', '.') }}</span>
                         </div>
                     </div>
 
@@ -1317,4 +1446,14 @@
         </script>
     @endif
 @endif
+<script>
+    // Evita envios dobles por pulsaciones repetidas.
+    document.addEventListener('submit', function (e) {
+        var btn = e.target.querySelector('[data-once], button[type=submit]');
+        if (e.defaultPrevented) { return; }
+        if (e.target.dataset.sent) { e.preventDefault(); return; }
+        e.target.dataset.sent = '1';
+        if (btn) { setTimeout(function () { btn.disabled = true; }, 0); }
+    });
+</script>
 @endsection

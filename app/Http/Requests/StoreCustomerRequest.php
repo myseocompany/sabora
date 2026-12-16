@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\Tenancy\TenantRules;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCustomerRequest extends FormRequest
@@ -14,7 +15,7 @@ class StoreCustomerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'branch_id' => ['nullable', 'integer', 'exists:branches,id'],
+            'branch_id' => ['nullable', 'integer', TenantRules::exists('branches')],
             'name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'max:30'],
             'whatsapp' => ['nullable', 'string', 'max:30'],
